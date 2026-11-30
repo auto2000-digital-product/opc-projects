@@ -1,0 +1,542 @@
+[
+  {
+    "id": "TC-01",
+    "title": "Hero menampilkan headline, subheadline, dan CTA Booking Test Drive",
+    "story": "US-01",
+    "dod": [
+      3
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=hero]"
+      },
+      {
+        "action": "expect_text",
+        "text": "Temukan Mobil Impian Anda, Coba Langsung Hari Ini"
+      },
+      {
+        "action": "expect_text",
+        "text": "Dealer Auto2000 melayani test drive tanpa ribet untuk Anda yang ingin membeli atau sekadar mencoba mobil."
+      },
+      {
+        "action": "expect_text",
+        "text": "Booking Test Drive Sekarang"
+      }
+    ]
+  },
+  {
+    "id": "TC-02",
+    "title": "CTA Booking Test Drive di hero berpindah ke form booking",
+    "story": "US-01",
+    "dod": [
+      1
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=hero-cta]"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid=hero-cta]"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=booking-form]"
+      }
+    ]
+  },
+  {
+    "id": "TC-03",
+    "title": "Form booking menampilkan checkbox persetujuan data dan tombol kirim",
+    "story": "US-03",
+    "dod": [
+      1
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=booking-form]"
+      },
+      {
+        "action": "expect_text",
+        "text": "Saya menyetujui penggunaan data pribadi saya untuk keperluan konfirmasi test drive sesuai UU Perlindungan Data Pribadi."
+      },
+      {
+        "action": "expect_text",
+        "text": "Kirim Booking"
+      }
+    ]
+  },
+  {
+    "id": "TC-04",
+    "title": "Tombol WhatsApp dan telepon di bagian Kontak tersedia dengan nomor dealer",
+    "story": "US-04",
+    "dod": [
+      4
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-contact]"
+      },
+      {
+        "action": "expect_text",
+        "text": "WhatsApp"
+      },
+      {
+        "action": "expect_text",
+        "text": "Telepon"
+      },
+      {
+        "action": "expect_text",
+        "text": "0800-000-0000 (fiktif)"
+      }
+    ]
+  },
+  {
+    "id": "TC-05",
+    "title": "Kartu mobil menampilkan nama model, tipe, dan harga mulai dari",
+    "story": "US-05",
+    "dod": [
+      3
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-mobil]"
+      },
+      {
+        "action": "expect_count",
+        "selector": "[data-testid=feature-item]",
+        "min": 3
+      },
+      {
+        "action": "expect_text",
+        "text": "Sedan Keluarga Contoh"
+      },
+      {
+        "action": "expect_text",
+        "text": "Mulai dari Rp 250 juta (contoh)"
+      },
+      {
+        "action": "expect_text",
+        "text": "Mulai dari Rp 320 juta (contoh)"
+      },
+      {
+        "action": "expect_text",
+        "text": "Mulai dari Rp 350 juta (contoh)"
+      }
+    ]
+  },
+  {
+    "id": "TC-06",
+    "title": "Bagian Tentang memuat tiga keunggulan layanan dan jam buka",
+    "story": "US-06",
+    "dod": [
+      3
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-tentang]"
+      },
+      {
+        "action": "expect_text",
+        "text": "Test Drive Mudah"
+      },
+      {
+        "action": "expect_text",
+        "text": "Tim Berpengalaman"
+      },
+      {
+        "action": "expect_text",
+        "text": "Layanan Terpercaya"
+      },
+      {
+        "action": "expect_text",
+        "text": "Jam layanan: Senin-Sabtu, 08.00-17.00 (fiktif)"
+      }
+    ]
+  },
+  {
+    "id": "TC-07",
+    "title": "Tiga testimoni tampil lengkap dengan nama dan kota",
+    "story": "US-07",
+    "dod": [
+      3
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-testimoni]"
+      },
+      {
+        "action": "expect_count",
+        "selector": "[data-testid=feature-item]",
+        "min": 3
+      },
+      {
+        "action": "expect_text",
+        "text": "Budi Santoso, Bekasi (contoh)"
+      },
+      {
+        "action": "expect_text",
+        "text": "Siti Rahayu, Tangerang (contoh)"
+      },
+      {
+        "action": "expect_text",
+        "text": "Andi Pratama, Depok (contoh)"
+      }
+    ]
+  },
+  {
+    "id": "TC-08",
+    "title": "Bagian Kontak menampilkan alamat, email, telepon, jam buka, dan placeholder peta",
+    "story": "US-08",
+    "dod": [
+      3
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-contact]"
+      },
+      {
+        "action": "expect_text",
+        "text": "Jl. Contoh No. 1, Jakarta (fiktif)"
+      },
+      {
+        "action": "expect_text",
+        "text": "info@auto2000-contoh.id (fiktif)"
+      },
+      {
+        "action": "expect_text",
+        "text": "Senin-Sabtu 08.00-17.00 (fiktif)"
+      },
+      {
+        "action": "expect_text",
+        "text": "Placeholder peta lokasi dealer"
+      }
+    ]
+  },
+  {
+    "id": "STD-01",
+    "title": "Halaman terbuka tanpa error JavaScript, hero tampil",
+    "dodKey": "load",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=hero]"
+      },
+      {
+        "action": "expect_count",
+        "selector": "h1",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "STD-02",
+    "title": "Form menolak data kosong",
+    "dodKey": "form",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-testid=submit-contact]"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=error-name]"
+      },
+      {
+        "action": "expect_hidden",
+        "selector": "[data-testid=form-success]"
+      }
+    ]
+  },
+  {
+    "id": "STD-03",
+    "title": "Form menolak email tidak valid",
+    "dodKey": "form",
+    "steps": [
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-name]",
+        "value": "Budi Santoso"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-email]",
+        "value": "budi@"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-message]",
+        "value": "Halo, saya ingin bertanya tentang layanan Anda."
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid=submit-contact]"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=error-email]"
+      },
+      {
+        "action": "expect_hidden",
+        "selector": "[data-testid=form-success]"
+      }
+    ]
+  },
+  {
+    "id": "STD-04",
+    "title": "Form valid terkirim ke API dan pesan sukses tampil",
+    "dodKey": "form",
+    "steps": [
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-name]",
+        "value": "Budi Santoso"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-email]",
+        "value": "budi@contoh.com"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-phone]",
+        "value": "081234567890"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-message]",
+        "value": "Halo, saya ingin bertanya tentang layanan Anda."
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid=submit-contact]"
+      },
+      {
+        "action": "wait",
+        "value": 900
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=form-success]"
+      }
+    ]
+  },
+  {
+    "id": "STD-05",
+    "title": "FAQ bisa dibuka",
+    "dodKey": "faq",
+    "steps": [
+      {
+        "action": "expect_hidden",
+        "selector": "[data-testid=faq-answer]"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid=faq-question]"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=faq-answer]"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=faq-question]",
+        "attr": "aria-expanded",
+        "value": "true"
+      }
+    ]
+  },
+  {
+    "id": "STD-06",
+    "title": "Tampilan HP 375px tanpa scroll ke samping",
+    "dodKey": "mobile",
+    "width": 375,
+    "steps": [
+      {
+        "action": "no_overflow"
+      }
+    ]
+  },
+  {
+    "id": "STD-07",
+    "title": "Menu HP bisa dibuka",
+    "dodKey": "mobile",
+    "width": 375,
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-testid=nav-toggle]"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=nav-toggle]",
+        "attr": "aria-expanded",
+        "value": "true"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=main-nav] a"
+      }
+    ]
+  },
+  {
+    "id": "API-01",
+    "type": "api",
+    "title": "API POST /api/contact-messages: respon 201 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "POST",
+        "path": "/api/contact-messages",
+        "body": {
+          "name": "Budi Santoso",
+          "email": "budi@contoh.id",
+          "phone": "081234567890",
+          "message": "Apakah tersedia test drive di akhir pekan?"
+        },
+        "auth": "",
+        "expect_status": 201,
+        "expect_fields": [
+          "id",
+          "status",
+          "created_at"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "API-01N",
+    "type": "api",
+    "title": "API POST /api/contact-messages: data kosong ditolak (422)",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "POST",
+        "path": "/api/contact-messages",
+        "body": {},
+        "auth": "",
+        "expect_status": 422
+      }
+    ]
+  },
+  {
+    "id": "API-02",
+    "type": "api",
+    "title": "API POST /api/test-drive-bookings: respon 201 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "POST",
+        "path": "/api/test-drive-bookings",
+        "body": {
+          "name": "Siti Rahma",
+          "phone": "081298765432",
+          "preferred_date": "2025-02-10",
+          "car_model": "Model A (contoh)",
+          "consent": true,
+          "notes": "Mohon hubungi pagi hari"
+        },
+        "auth": "",
+        "expect_status": 201,
+        "expect_fields": [
+          "id",
+          "status",
+          "created_at"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "API-02N",
+    "type": "api",
+    "title": "API POST /api/test-drive-bookings: data kosong ditolak (422)",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "POST",
+        "path": "/api/test-drive-bookings",
+        "body": {},
+        "auth": "",
+        "expect_status": 422
+      }
+    ]
+  },
+  {
+    "id": "API-03",
+    "type": "api",
+    "title": "API GET /api/cars: respon 200 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "GET",
+        "path": "/api/cars",
+        "body": null,
+        "auth": "",
+        "expect_status": 200,
+        "expect_fields": [
+          "data"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "API-04",
+    "type": "api",
+    "title": "API GET /api/testimonials: respon 200 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "GET",
+        "path": "/api/testimonials",
+        "body": null,
+        "auth": "",
+        "expect_status": 200,
+        "expect_fields": [
+          "data"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "API-05",
+    "type": "api",
+    "title": "API GET /api/admin/test-drive-bookings: respon 200 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "GET",
+        "path": "/api/admin/test-drive-bookings",
+        "body": null,
+        "auth": "Bearer qa-token",
+        "expect_status": 200,
+        "expect_fields": [
+          "data",
+          "next_cursor"
+        ]
+      }
+    ]
+  }
+]
