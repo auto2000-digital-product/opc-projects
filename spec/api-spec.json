@@ -1,0 +1,412 @@
+{
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/contact-messages",
+      "summary": "Menyimpan pesan dari form kontak",
+      "auth": "none",
+      "request": {
+        "body": {
+          "name": "Budi Santoso",
+          "email": "budi@contoh.id",
+          "phone": "081234567890",
+          "message": "Apakah tersedia test drive di akhir pekan?"
+        },
+        "required": [
+          "name",
+          "email",
+          "message"
+        ]
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": 1,
+          "status": "received",
+          "created_at": "2025-01-15T09:00:00+07:00"
+        }
+      },
+      "errors": [
+        {
+          "status": 422,
+          "when": "name, email, atau message kosong; format email tidak valid; atau phone diisi tetapi bukan format Indonesia (diawali 08 atau +62)",
+          "body": {
+            "error": "validation_error",
+            "fields": {
+              "email": "Format email tidak valid"
+            }
+          }
+        }
+      ],
+      "story": "US-08",
+      "resource": "contact"
+    },
+    {
+      "method": "POST",
+      "path": "/api/test-drive-bookings",
+      "summary": "Menyimpan booking test drive dari form booking",
+      "auth": "none",
+      "request": {
+        "body": {
+          "name": "Siti Rahma",
+          "phone": "081298765432",
+          "preferred_date": "2025-02-10",
+          "car_model": "Model A (contoh)",
+          "consent": true,
+          "notes": "Mohon hubungi pagi hari"
+        },
+        "required": [
+          "name",
+          "phone",
+          "preferred_date",
+          "car_model",
+          "consent"
+        ]
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": 12,
+          "status": "submitted",
+          "created_at": "2025-01-15T09:05:00+07:00"
+        }
+      },
+      "errors": [
+        {
+          "status": 422,
+          "when": "Field wajib kosong; phone bukan format Indonesia (08xxxxxxxx atau +62xxxxxxxx); preferred_date sudah lewat terhitung dari tanggal hari ini zona Asia/Jakarta; consent bukan true",
+          "body": {
+            "error": "validation_error",
+            "fields": {
+              "preferred_date": "Tanggal tidak boleh sebelum hari ini",
+              "consent": "Persetujuan data wajib dicentang"
+            }
+          }
+        }
+      ],
+      "story": "US-02",
+      "resource": "bookings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/cars",
+      "summary": "Daftar model mobil yang aktif untuk ditampilkan di landing page",
+      "auth": "none",
+      "request": {
+        "body": null,
+        "required": []
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": 1,
+              "name": "Model A (contoh)",
+              "type": "Hatchback",
+              "price_from": 250000000,
+              "image_url": "/img/placeholder-car.jpg",
+              "image_alt": "Placeholder mobil Model A (contoh)"
+            }
+          ]
+        }
+      },
+      "errors": [
+        {
+          "status": 500,
+          "when": "Gagal membaca database",
+          "body": {
+            "error": "internal_error"
+          }
+        }
+      ],
+      "story": "US-05",
+      "resource": "cars"
+    },
+    {
+      "method": "GET",
+      "path": "/api/testimonials",
+      "summary": "Daftar testimoni pelanggan yang sudah dipublikasikan (maksimal 3)",
+      "auth": "none",
+      "request": {
+        "body": null,
+        "required": []
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": 1,
+              "customer_name": "Sari (contoh)",
+              "city": "Bandung",
+              "quote": "Proses test drive cepat dan tim menjelaskan semuanya dengan jelas."
+            }
+          ]
+        }
+      },
+      "errors": [
+        {
+          "status": 500,
+          "when": "Gagal membaca database",
+          "body": {
+            "error": "internal_error"
+          }
+        }
+      ],
+      "story": "US-07",
+      "resource": "testimonials"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/test-drive-bookings",
+      "summary": "Admin melihat daftar booking test drive terbaru untuk ditindaklanjuti dalam 1 hari kerja",
+      "auth": "admin",
+      "request": {
+        "body": null,
+        "required": []
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": 12,
+              "name": "Siti Rahma",
+              "phone": "081298765432",
+              "preferred_date": "2025-02-10",
+              "car_model": "Model A (contoh)",
+              "status": "submitted",
+              "created_at": "2025-01-15T09:05:00+07:00"
+            }
+          ],
+          "next_cursor": null
+        }
+      },
+      "errors": [
+        {
+          "status": 401,
+          "when": "Header Authorization Bearer tidak ada atau token tidak valid",
+          "body": {
+            "error": "unauthorized"
+          }
+        }
+      ],
+      "story": "US-02",
+      "resource": "admin"
+    }
+  ],
+  "tables": [
+    {
+      "name": "contact_messages",
+      "purpose": "Pesan dari form kontak di bagian Kontak",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGSERIAL",
+          "constraints": "PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "constraints": "NULL, CHECK (phone ~ '^(08[0-9]{8,11}|\\+62[0-9]{8,12})$')"
+        },
+        {
+          "name": "message",
+          "type": "TEXT",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL DEFAULT 'received'"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "constraints": "NOT NULL DEFAULT now()"
+        }
+      ]
+    },
+    {
+      "name": "cars",
+      "purpose": "Daftar model mobil di landing page (data contoh sampai dikonfirmasi klien)",
+      "columns": [
+        {
+          "name": "id",
+          "type": "SERIAL",
+          "constraints": "PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR(50)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "price_from",
+          "type": "BIGINT",
+          "constraints": "NOT NULL, CHECK (price_from >= 0)"
+        },
+        {
+          "name": "image_url",
+          "type": "TEXT",
+          "constraints": "NULL"
+        },
+        {
+          "name": "image_alt",
+          "type": "TEXT",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "is_active",
+          "type": "BOOLEAN",
+          "constraints": "NOT NULL DEFAULT true"
+        },
+        {
+          "name": "sort_order",
+          "type": "INTEGER",
+          "constraints": "NOT NULL DEFAULT 0"
+        }
+      ]
+    },
+    {
+      "name": "test_drive_bookings",
+      "purpose": "Booking test drive dari form, termasuk bukti persetujuan data",
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGSERIAL",
+          "constraints": "PRIMARY KEY"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(100)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL, CHECK (phone ~ '^(08[0-9]{8,11}|\\+62[0-9]{8,12})$')"
+        },
+        {
+          "name": "preferred_date",
+          "type": "DATE",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "car_id",
+          "type": "INTEGER",
+          "constraints": "NULL, REFERENCES cars(id) ON DELETE SET NULL"
+        },
+        {
+          "name": "car_model",
+          "type": "VARCHAR(100)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "constraints": "NULL"
+        },
+        {
+          "name": "consent_given",
+          "type": "BOOLEAN",
+          "constraints": "NOT NULL, CHECK (consent_given = true)"
+        },
+        {
+          "name": "consent_at",
+          "type": "TIMESTAMPTZ",
+          "constraints": "NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "constraints": "NOT NULL DEFAULT 'submitted'"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "constraints": "NOT NULL DEFAULT now()"
+        }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "purpose": "Testimoni pelanggan (contoh sampai dikonfirmasi klien)",
+      "columns": [
+        {
+          "name": "id",
+          "type": "SERIAL",
+          "constraints": "PRIMARY KEY"
+        },
+        {
+          "name": "customer_name",
+          "type": "VARCHAR(100)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(100)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "quote",
+          "type": "TEXT",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "is_published",
+          "type": "BOOLEAN",
+          "constraints": "NOT NULL DEFAULT false"
+        },
+        {
+          "name": "sort_order",
+          "type": "INTEGER",
+          "constraints": "NOT NULL DEFAULT 0"
+        }
+      ]
+    },
+    {
+      "name": "admin_users",
+      "purpose": "Akun admin untuk melihat booking dan pesan",
+      "columns": [
+        {
+          "name": "id",
+          "type": "SERIAL",
+          "constraints": "PRIMARY KEY"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "constraints": "NOT NULL UNIQUE"
+        },
+        {
+          "name": "password_hash",
+          "type": "TEXT",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMPTZ",
+          "constraints": "NOT NULL DEFAULT now()"
+        }
+      ]
+    }
+  ],
+  "notes": "Keputusan desain: (1) Validasi nomor HP dilakukan di server dengan regex yang sama dengan frontend, dan juga dijaga oleh CHECK di database. (2) Tanggal test drive dibandingkan dengan tanggal hari ini zona Asia/Jakarta. (3) consent_given wajib true dan consent_at dicatat sebagai bukti persetujuan UU PDP. (4) Kolom data pribadi tidak dicetak ke log aplikasi. (5) Masa simpan dan penanggung jawab data belum ditetapkan klien, sehingga perlu konfirmasi sebelum produksi. (6) Disarankan rate limit pada endpoint POST. (7) Mohon dicatat bahwa tema Toko & fashion belum sesuai dengan usaha dealer mobil, sehingga perlu konfirmasi klien. (8) Semua data mobil, testimoni, dan kontak bersifat contoh/fiktif. (9) Kode ditulis saja, tidak dijalankan sesuai BRD."
+}
