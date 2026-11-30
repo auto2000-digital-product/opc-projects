@@ -1,0 +1,169 @@
+{
+  "pass": 24,
+  "fail": 0,
+  "total": 24,
+  "round": 1,
+  "dod": [
+    {
+      "n": 1,
+      "text": "Halaman menampilkan hero, menu 4 kopi (espresso, latte, americano, aren latte) dengan harga dan deskripsi singkat, lokasi, dan kontak",
+      "cases": [
+        "TC-01",
+        "TC-02",
+        "TC-03",
+        "TC-04",
+        "TC-06",
+        "TC-07",
+        "STD-02",
+        "STD-03",
+        "STD-04",
+        "STD-10"
+      ],
+      "status": "ok"
+    },
+    {
+      "n": 2,
+      "text": "Tampilan rapi di HP 375px dan desktop 1280px tanpa elemen terpotong",
+      "cases": [
+        "STD-01",
+        "STD-06",
+        "STD-07",
+        "API-01",
+        "API-01N",
+        "API-02",
+        "API-03",
+        "API-03N",
+        "API-04",
+        "API-05"
+      ],
+      "status": "ok"
+    },
+    {
+      "n": 3,
+      "text": "Warna hitam, hijau army, dan putih konsisten di seluruh halaman",
+      "cases": [],
+      "status": "uat"
+    },
+    {
+      "n": 4,
+      "text": "Tombol WhatsApp berfungsi dan membuka chat dengan nomor yang benar",
+      "cases": [
+        "TC-05",
+        "STD-01"
+      ],
+      "status": "ok"
+    },
+    {
+      "n": 5,
+      "text": "Seluruh teks berbahasa Indonesia dan bebas typo",
+      "cases": [],
+      "status": "uat"
+    },
+    {
+      "n": 6,
+      "text": "Lulus semua test QA frontend tanpa error kritis",
+      "cases": [
+        "STD-01"
+      ],
+      "status": "ok"
+    }
+  ],
+  "results": {
+    "TC-01": {
+      "ok": true,
+      "by": "qa"
+    },
+    "TC-02": {
+      "ok": true,
+      "by": "qa"
+    },
+    "TC-03": {
+      "ok": true,
+      "by": "qa"
+    },
+    "TC-04": {
+      "ok": true,
+      "by": "qa"
+    },
+    "TC-05": {
+      "ok": true,
+      "by": "qa"
+    },
+    "TC-06": {
+      "ok": true,
+      "by": "qa"
+    },
+    "TC-07": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-01": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-02": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-03": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-04": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-05": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-06": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-07": {
+      "ok": true,
+      "by": "qa"
+    },
+    "API-01": {
+      "ok": true,
+      "by": "qa"
+    },
+    "API-01N": {
+      "ok": true,
+      "by": "qa"
+    },
+    "API-02": {
+      "ok": true,
+      "by": "qa"
+    },
+    "API-03": {
+      "ok": true,
+      "by": "qa"
+    },
+    "API-03N": {
+      "ok": true,
+      "by": "qa"
+    },
+    "API-04": {
+      "ok": true,
+      "by": "qa"
+    },
+    "API-05": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-08": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-09": {
+      "ok": true,
+      "by": "qa"
+    },
+    "STD-10": {
+      "ok": true,
+      "by": "qa"
+    }
+  }
+}
