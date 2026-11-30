@@ -1,0 +1,525 @@
+[
+  {
+    "id": "TC-01",
+    "title": "Hero menampilkan nama dan tagline Leonard Coffee Shop",
+    "story": "US-01",
+    "dod": [
+      1
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=hero]"
+      },
+      {
+        "action": "expect_text",
+        "text": "Leonard Coffee Shop"
+      },
+      {
+        "action": "expect_text",
+        "text": "Kopi enak untuk temani kuliah dan kerja."
+      }
+    ]
+  },
+  {
+    "id": "TC-02",
+    "title": "Menu menampilkan 4 kopi dengan nama dan harga sesuai PRD",
+    "story": "US-02",
+    "dod": [
+      1
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-menu]"
+      },
+      {
+        "action": "expect_count",
+        "selector": "[data-testid=section-menu] [data-testid=feature-item]",
+        "min": 4
+      },
+      {
+        "action": "expect_text",
+        "text": "Espresso"
+      },
+      {
+        "action": "expect_text",
+        "text": "Rp18.000"
+      },
+      {
+        "action": "expect_text",
+        "text": "Latte"
+      },
+      {
+        "action": "expect_text",
+        "text": "Rp25.000"
+      },
+      {
+        "action": "expect_text",
+        "text": "Aren Latte"
+      },
+      {
+        "action": "expect_text",
+        "text": "Rp28.000"
+      }
+    ]
+  },
+  {
+    "id": "TC-03",
+    "title": "Lokasi menampilkan alamat dan jam buka yang benar",
+    "story": "US-04",
+    "dod": [
+      1
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-lokasi]"
+      },
+      {
+        "action": "expect_text",
+        "text": "Jl. Contoh No. 10, Jakarta Utara (dummy)"
+      },
+      {
+        "action": "expect_text",
+        "text": "08.00 - 22.00 setiap hari (dummy)"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=map-link]"
+      }
+    ]
+  },
+  {
+    "id": "TC-04",
+    "title": "Tautan peta membuka lokasi Leonard Coffee Shop di tab baru",
+    "story": "US-05",
+    "dod": [
+      1
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=map-link]"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=map-link]",
+        "attr": "href",
+        "value": "https://www.google.com/maps/search/?api=1&query=Leonard+Coffee+Shop+Jakarta+Utara"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=map-link]",
+        "attr": "target",
+        "value": "_blank"
+      }
+    ]
+  },
+  {
+    "id": "TC-05",
+    "title": "Tombol WhatsApp di hero mengarah ke nomor yang benar",
+    "story": "US-06",
+    "dod": [
+      4
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=hero-whatsapp]"
+      },
+      {
+        "action": "expect_text",
+        "text": "Chat via WhatsApp"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=hero-whatsapp]",
+        "attr": "href",
+        "value": "https://wa.me/6281234567890"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=hero-whatsapp]",
+        "attr": "target",
+        "value": "_blank"
+      }
+    ]
+  },
+  {
+    "id": "TC-06",
+    "title": "CTA Hubungi Kami di hero menuju bagian kontak",
+    "story": "US-06",
+    "dod": [
+      1
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=hero-cta]"
+      },
+      {
+        "action": "expect_text",
+        "text": "Hubungi Kami"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=hero-cta]",
+        "attr": "href",
+        "value": "#contact"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid=hero-cta]"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-contact]"
+      }
+    ]
+  },
+  {
+    "id": "TC-07",
+    "title": "Bagian kontak menampilkan WhatsApp, email, dan alamat yang benar",
+    "story": "US-07",
+    "dod": [
+      1
+    ],
+    "type": "ui",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=section-kontak]"
+      },
+      {
+        "action": "expect_text",
+        "text": "0812-3456-7890 (dummy)"
+      },
+      {
+        "action": "expect_text",
+        "text": "hello@leonardcoffee.example (dummy)"
+      },
+      {
+        "action": "expect_text",
+        "text": "Jl. Contoh No. 10, Jakarta Utara (dummy)"
+      }
+    ]
+  },
+  {
+    "id": "STD-01",
+    "title": "Halaman terbuka tanpa error JavaScript, hero tampil",
+    "dodKey": "load",
+    "steps": [
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=hero]"
+      },
+      {
+        "action": "expect_count",
+        "selector": "h1",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": "STD-02",
+    "title": "Form menolak data kosong",
+    "dodKey": "form",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-testid=submit-contact]"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=error-name]"
+      },
+      {
+        "action": "expect_hidden",
+        "selector": "[data-testid=form-success]"
+      }
+    ]
+  },
+  {
+    "id": "STD-03",
+    "title": "Form menolak email tidak valid",
+    "dodKey": "form",
+    "steps": [
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-name]",
+        "value": "Budi Santoso"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-email]",
+        "value": "budi@"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-message]",
+        "value": "Halo, saya ingin bertanya tentang layanan Anda."
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid=submit-contact]"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=error-email]"
+      },
+      {
+        "action": "expect_hidden",
+        "selector": "[data-testid=form-success]"
+      }
+    ]
+  },
+  {
+    "id": "STD-04",
+    "title": "Form valid terkirim ke API dan pesan sukses tampil",
+    "dodKey": "form",
+    "steps": [
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-name]",
+        "value": "Budi Santoso"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-email]",
+        "value": "budi@contoh.com"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-phone]",
+        "value": "081234567890"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=input-message]",
+        "value": "Halo, saya ingin bertanya tentang layanan Anda."
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid=submit-contact]"
+      },
+      {
+        "action": "wait",
+        "value": 900
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=form-success]"
+      }
+    ]
+  },
+  {
+    "id": "STD-05",
+    "title": "FAQ bisa dibuka",
+    "dodKey": "faq",
+    "steps": [
+      {
+        "action": "expect_hidden",
+        "selector": "[data-testid=faq-answer]"
+      },
+      {
+        "action": "click",
+        "selector": "[data-testid=faq-question]"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=faq-answer]"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=faq-question]",
+        "attr": "aria-expanded",
+        "value": "true"
+      }
+    ]
+  },
+  {
+    "id": "STD-06",
+    "title": "Tampilan HP 375px tanpa scroll ke samping",
+    "dodKey": "mobile",
+    "width": 375,
+    "steps": [
+      {
+        "action": "no_overflow"
+      }
+    ]
+  },
+  {
+    "id": "STD-07",
+    "title": "Menu HP bisa dibuka",
+    "dodKey": "mobile",
+    "width": 375,
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-testid=nav-toggle]"
+      },
+      {
+        "action": "expect_attr",
+        "selector": "[data-testid=nav-toggle]",
+        "attr": "aria-expanded",
+        "value": "true"
+      },
+      {
+        "action": "expect_visible",
+        "selector": "[data-testid=main-nav] a"
+      }
+    ]
+  },
+  {
+    "id": "API-01",
+    "type": "api",
+    "title": "API POST /api/contact-messages: respon 201 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "POST",
+        "path": "/api/contact-messages",
+        "body": {
+          "name": "Budi Santoso",
+          "email": "budi@example.com",
+          "phone": "0812-3456-7890",
+          "message": "Halo, apakah Leonard Coffee Shop buka di hari Minggu?"
+        },
+        "auth": "",
+        "expect_status": 201,
+        "expect_fields": [
+          "id",
+          "status",
+          "created_at"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "API-01N",
+    "type": "api",
+    "title": "API POST /api/contact-messages: data kosong ditolak (422)",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "POST",
+        "path": "/api/contact-messages",
+        "body": {},
+        "auth": "",
+        "expect_status": 422
+      }
+    ]
+  },
+  {
+    "id": "API-02",
+    "type": "api",
+    "title": "API GET /api/menu-items: respon 200 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "GET",
+        "path": "/api/menu-items",
+        "body": null,
+        "auth": "",
+        "expect_status": 200,
+        "expect_fields": [
+          "items"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "API-03",
+    "type": "api",
+    "title": "API POST /api/newsletter-subscriptions: respon 201 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "POST",
+        "path": "/api/newsletter-subscriptions",
+        "body": {
+          "email": "sari@example.com"
+        },
+        "auth": "",
+        "expect_status": 201,
+        "expect_fields": [
+          "id",
+          "email",
+          "subscribed_at"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "API-03N",
+    "type": "api",
+    "title": "API POST /api/newsletter-subscriptions: data kosong ditolak (422)",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "POST",
+        "path": "/api/newsletter-subscriptions",
+        "body": {},
+        "auth": "",
+        "expect_status": 422
+      }
+    ]
+  },
+  {
+    "id": "API-04",
+    "type": "api",
+    "title": "API GET /api/admin/contact-messages: respon 200 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "GET",
+        "path": "/api/admin/contact-messages",
+        "body": null,
+        "auth": "Bearer qa-token",
+        "expect_status": 200,
+        "expect_fields": [
+          "items",
+          "page",
+          "per_page",
+          "total"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "API-05",
+    "type": "api",
+    "title": "API PATCH /api/admin/contact-messages/:id: respon 200 sesuai spesifikasi",
+    "dodKey": "api",
+    "steps": [
+      {
+        "action": "api",
+        "method": "PATCH",
+        "path": "/api/admin/contact-messages/1",
+        "body": {
+          "status": "dibaca"
+        },
+        "auth": "Bearer qa-token",
+        "expect_status": 200,
+        "expect_fields": [
+          "id",
+          "status",
+          "updated_at"
+        ]
+      }
+    ]
+  }
+]
