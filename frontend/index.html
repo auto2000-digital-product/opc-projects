@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonard Coffee Shop | Kopi untuk Kuliah dan Kerja</title>
+<meta name="description" content="Leonard Coffee Shop di Jakarta Utara. Menu espresso, americano, latte, dan aren latte mulai Rp18.000.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leonard Coffee Shop">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Leonard Coffee Shop | Kopi untuk Kuliah dan Kerja">
+<meta property="og:description" content="Leonard Coffee Shop di Jakarta Utara. Menu espresso, americano, latte, dan aren latte mulai Rp18.000.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header" data-testid="site-header">
+  <div class="hwrap">
+    <a class="brand" href="#hero">Leonard Coffee</a>
+    <nav id="main-nav" data-testid="main-nav" aria-label="Navigasi utama">
+      <a href="#hero">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Pesan</a>
+    </nav>
+    <button class="nav-toggle" type="button" data-testid="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section id="hero" class="hero dark" data-testid="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Jakarta Utara</p>
+      <h1>Leonard Coffee Shop</h1>
+      <p class="sub">Kopi enak untuk temani kuliah dan kerja.</p>
+      <p class="lead">Tempat ngopi santai di Jakarta Utara untuk mahasiswa dan pegawai muda. Mampir sebentar atau duduk lama, kopi kami selalu siap.</p>
+      <div class="actions">
+        <a class="btn btn-primary" data-testid="hero-whatsapp" href="https://wa.me/6281234567890" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg>
+          Chat via WhatsApp
+        </a>
+        <a class="btn btn-ghost" data-testid="hero-cta" href="#contact">Hubungi Kami</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="https://cdn.undraw.co/illustrations/drink-coffee_q0ey.svg" alt="Ilustrasi garis secangkir kopi di meja kafe Leonard Coffee Shop" width="640" height="480">
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="light" data-testid="section-menu">
+  <div class="wrap">
+    <p class="eyebrow">Menu</p>
+    <h2>Menu Kopi Kami</h2>
+    <p class="sub">Empat pilihan kopi dengan harga bersahabat.</p>
+    <p class="lead">Semua kopi dibuat dengan biji pilihan dan takaran yang konsisten.</p>
+    <div class="grid-menu">
+      <article class="card" data-testid="feature-item">
+        <img src="https://cdn.undraw.co/illustrations/getting-coffee_rzv2.svg" alt="Ilustrasi garis untuk menu Espresso" loading="lazy" width="400" height="300">
+        <div class="card-body">
+          <h3>Espresso</h3>
+          <p class="price">Rp18.000</p>
+          <p>Shot kopi pekat dengan rasa kuat dan aroma yang tajam.</p>
+        </div>
+      </article>
+      <article class="card" data-testid="feature-item">
+        <img src="https://cdn.undraw.co/illustrations/getting-coffee_rzv2.svg" alt="Ilustrasi garis untuk menu Americano" loading="lazy" width="400" height="300">
+        <div class="card-body">
+          <h3>Americano</h3>
+          <p class="price">Rp20.000</p>
+          <p>Espresso dengan air panas yang ringan dan segar.</p>
+        </div>
+      </article>
+      <article class="card" data-testid="feature-item">
+        <img src="https://cdn.undraw.co/illustrations/getting-coffee_rzv2.svg" alt="Ilustrasi garis untuk menu Latte" loading="lazy" width="400" height="300">
+        <div class="card-body">
+          <h3>Latte</h3>
+          <p class="price">Rp25.000</p>
+          <p>Espresso berpadu susu lembut dengan rasa yang creamy.</p>
+        </div>
+      </article>
+      <article class="card" data-testid="feature-item">
+        <img src="https://cdn.undraw.co/illustrations/getting-coffee_rzv2.svg" alt="Ilustrasi garis untuk menu Aren Latte" loading="lazy" width="400" height="300">
+        <div class="card-body">
+          <h3>Aren Latte</h3>
+          <p class="price">Rp28.000</p>
+          <p>Latte dengan gula aren khas yang manis dan legit.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="lokasi" class="dark" data-testid="section-lokasi">
+  <div class="wrap">
+    <p class="eyebrow">Lokasi</p>
+    <h2>Kunjungi Kami</h2>
+    <p class="sub">Temukan kami di Jakarta Utara.</p>
+    <p class="lead">Buka tautan peta untuk mendapatkan arah.</p>
+    <div class="grid-info">
+      <div class="box" data-testid="feature-item">
+        <i data-icon="map-pin"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i>
+        <h3>Alamat</h3>
+        <p>Jl. Contoh No. 10, Jakarta Utara (dummy)</p>
+        <div class="loc-map">
+          <a class="btn btn-ghost" data-testid="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Leonard+Coffee+Shop+Jakarta+Utara" target="_blank" rel="noopener">Buka Peta</a>
+        </div>
+      </div>
+      <div class="box" data-testid="feature-item">
+        <i data-icon="clock"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>
+        <h3>Jam Buka</h3>
+        <p>08.00 - 22.00 setiap hari (dummy)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="light" data-testid="section-kontak">
+  <div class="wrap">
+    <p class="eyebrow">Kontak</p>
+    <h2>Hubungi Kami</h2>
+    <p class="sub">Tanya menu, pesan, atau sekadar menyapa.</p>
+    <p class="lead">Kami siap membalas lewat WhatsApp atau email. Pilih cara yang paling nyaman untukmu.</p>
+    <div class="grid-info">
+      <a class="box box-link box-army" data-testid="feature-item" href="https://wa.me/6281234567890" target="_blank" rel="noopener">
+        <i data-icon="message-circle" class="icon-black"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></i>
+        <h3>WhatsApp</h3>
+        <p>0812-3456-7890 (dummy)</p>
+      </a>
+      <a class="box box-link box-light" data-testid="feature-item" href="mailto:hello@leonardcoffee.example">
+        <i data-icon="mail"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i>
+        <h3>Email</h3>
+        <p>hello@leonardcoffee.example (dummy)</p>
+      </a>
+      <div class="box box-light" data-testid="feature-item">
+        <i data-icon="map-pin"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i>
+        <h3>Alamat</h3>
+        <p>Jl. Contoh No. 10, Jakarta Utara (dummy)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="dark" data-testid="section-faq">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Pertanyaan Umum</h2>
+    <div style="margin-top:24px">
+      <div class="faq" data-testid="faq-item">
+        <button class="faq-q" type="button" data-testid="faq-question" aria-expanded="false" aria-controls="faq-a1">Apakah Leonard Coffee Shop buka setiap hari?</button>
+        <p class="faq-a" id="faq-a1" data-testid="faq-answer" hidden>Ya, kami buka setiap hari pukul 08.00 sampai 22.00 (dummy).</p>
+      </div>
+      <div class="faq" data-testid="faq-item">
+        <button class="faq-q" type="button" data-testid="faq-question" aria-expanded="false" aria-controls="faq-a2">Bagaimana cara menghubungi Leonard Coffee Shop?</button>
+        <p class="faq-a" id="faq-a2" data-testid="faq-answer" hidden>Kamu bisa menekan tombol WhatsApp di halaman ini atau mengirim email ke hello@leonardcoffee.example (dummy).</p>
+      </div>
+      <div class="faq" data-testid="faq-item">
+        <button class="faq-q" type="button" data-testid="faq-question" aria-expanded="false" aria-controls="faq-a3">Berapa harga kopi di Leonard Coffee Shop?</button>
+        <p class="faq-a" id="faq-a3" data-testid="faq-answer" hidden>Espresso Rp18.000, Americano Rp20.000, Latte Rp25.000, dan Aren Latte Rp28.000.</p>
+      </div>
+      <div class="faq" data-testid="faq-item">
+        <button class="faq-q" type="button" data-testid="faq-question" aria-expanded="false" aria-controls="faq-a4">Apakah bisa memesan atau reservasi tempat lewat situs ini?</button>
+        <p class="faq-a" id="faq-a4" data-testid="faq-answer" hidden>Saat ini situs hanya menampilkan menu, lokasi, dan kontak. Untuk pemesanan atau tanya tempat, silakan hubungi kami lewat WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="light" data-testid="section-contact">
+  <div class="wrap form-wrap">
+    <p class="eyebrow">Tulis Pesan</p>
+    <h2>Kirim Pesan</h2>
+    <p class="lead">Isi form di bawah. Kami akan membalas lewat email atau WhatsApp.</p>
+    <form class="form" data-testid="contact-form" novalidate>
+      <div class="field">
+        <label for="f-name">Nama</label>
+        <input id="f-name" type="text" name="name" data-testid="input-name" autocomplete="name" aria-describedby="error-name">
+        <p class="err" id="error-name" data-testid="error-name" hidden>Nama wajib diisi.</p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" type="email" name="email" data-testid="input-email" autocomplete="email" aria-describedby="error-email">
+        <p class="err" id="error-email" data-testid="error-email" hidden>Format email belum benar.</p>
+      </div>
+      <div class="field">
+        <label for="f-phone">Nomor HP (opsional)</label>
+        <input id="f-phone" type="tel" name="phone" data-testid="input-phone" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="f-msg">Pesan</label>
+        <textarea id="f-msg" name="message" data-testid="input-message" aria-describedby="error-message"></textarea>
+        <p class="err" id="error-message" data-testid="error-message" hidden>Pesan wajib diisi.</p>
+      </div>
+      <div>
+        <button class="btn btn-primary" type="submit" data-testid="submit-contact">Kirim Pesan</button>
+      </div>
+      <div class="ok" role="status" data-testid="form-success" hidden>Terima kasih, pesanmu sudah kami terima.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer data-testid="site-footer">
+  <div class="wrap foot-row">
+    <span class="foot-brand">Leonard Coffee Shop</span>
+    <span>Jl. Contoh No. 10, Jakarta Utara (dummy)</span>
+    <span>08.00 - 22.00 setiap hari (dummy)</span>
+    <a class="foot-link" href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp: 0812-3456-7890 (dummy)</a>
+  </div>
+</footer>
+
+
+  <script src="js/navigation.js" defer></script>
+  <script src="js/contact-form.js" defer></script>
+</body>
+</html>
