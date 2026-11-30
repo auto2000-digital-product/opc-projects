@@ -2,7 +2,7 @@
 
 Landing page satu halaman untuk dealer Auto2000 yang ditujukan ke publik umum, dengan tujuan utama calon pembeli memesan test drive lewat form booking. Halaman memuat hero, profil singkat, daftar mobil, testimoni, form booking test drive, dan kontak, dengan desain orisinal bergaya otomotif modern yang responsif di HP.
 
-Status: **Pengujian QA** · Uji terakhir: **25/25 lulus** (putaran 2)
+Status: **Rilis (UAT disetujui klien)** · Uji terakhir: **25/25 lulus** (putaran 2)
 
 Repo ini ditulis langsung oleh tim di artifact OPC. Setiap role melakukan commit sendiri:
 
