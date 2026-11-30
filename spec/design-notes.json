@@ -1,0 +1,191 @@
+{
+  "palette": {
+    "primary": "#0B2545",
+    "secondary": "#13315C",
+    "accent": "#1F6FEB",
+    "dark": "#0A1A2F",
+    "light": "#F5F7FA"
+  },
+  "fonts": {
+    "heading": "Plus Jakarta Sans",
+    "body": "Inter"
+  },
+  "style": "Bersih dan terpercaya dengan latar netral terang, aksen biru tua untuk heading dan tombol utama, serta garis tipis dan kartu bersudut sedang. Gaya otomotif modern dengan banyak ruang kosong agar mudah dibaca di layar HP.",
+  "sections": [
+    {
+      "id": "hero",
+      "nav_label": "Beranda",
+      "title": "Temukan Mobil Impian Anda, Coba Langsung Hari Ini",
+      "subtitle": "Dealer Auto2000 melayani test drive tanpa ribet untuk Anda yang ingin membeli atau sekadar mencoba mobil.",
+      "body": "Pilih jadwal, isi data singkat, dan tim kami akan menghubungi Anda untuk konfirmasi. Atau langsung chat via WhatsApp.",
+      "items": [],
+      "image": "order-a-car",
+      "stories": [
+        "US-01"
+      ]
+    },
+    {
+      "id": "tentang",
+      "nav_label": "Tentang",
+      "title": "Tentang Auto2000",
+      "subtitle": "Dealer mobil yang mengutamakan kejujuran, kenyamanan, dan layanan purna jual.",
+      "body": "Auto2000 hadir di Jakarta untuk membantu calon pembeli memilih mobil yang sesuai kebutuhan. Setiap kunjungan didampingi tim yang siap menjelaskan kendaraan secara terbuka. Jam layanan: Senin-Sabtu, 08.00-17.00 (fiktif).",
+      "items": [
+        {
+          "title": "Test Drive Mudah",
+          "text": "Booking online atau via WhatsApp, tanpa antre panjang.",
+          "icon": "car"
+        },
+        {
+          "title": "Tim Berpengalaman",
+          "text": "Konsultan siap menjelaskan spesifikasi dan kebutuhan Anda.",
+          "icon": "users"
+        },
+        {
+          "title": "Layanan Terpercaya",
+          "text": "Pendampingan setelah pembelian dan informasi servis yang jelas.",
+          "icon": "shield-check"
+        }
+      ],
+      "image": "about-us-page",
+      "stories": [
+        "US-06"
+      ]
+    },
+    {
+      "id": "mobil",
+      "nav_label": "Mobil",
+      "title": "Pilihan Mobil Kami",
+      "subtitle": "Model dan harga di bawah hanya contoh (fiktif) dan dapat berubah.",
+      "body": "Pilih model yang ingin Anda coba, lalu ajukan booking test drive.",
+      "items": [
+        {
+          "title": "Sedan Keluarga Contoh",
+          "text": "Tipe Sedan. Harga mulai dari Rp 250 juta (contoh).",
+          "icon": "car"
+        },
+        {
+          "title": "SUV Kota Contoh",
+          "text": "Tipe SUV. Harga mulai dari Rp 320 juta (contoh).",
+          "icon": "gauge"
+        },
+        {
+          "title": "MPV Keluarga Contoh",
+          "text": "Tipe MPV. Harga mulai dari Rp 350 juta (contoh).",
+          "icon": "users"
+        }
+      ],
+      "image": "for-sale",
+      "stories": [
+        "US-05"
+      ]
+    },
+    {
+      "id": "testimoni",
+      "nav_label": "Testimoni",
+      "title": "Kata Pelanggan Kami",
+      "subtitle": "Testimoni contoh (fiktif) sebagai ilustrasi.",
+      "body": "",
+      "items": [
+        {
+          "title": "Budi Santoso, Bekasi (contoh)",
+          "text": "Test drive-nya cepat dijadwalkan dan tim menjelaskan semuanya dengan jelas.",
+          "icon": "quote"
+        },
+        {
+          "title": "Siti Rahayu, Tangerang (contoh)",
+          "text": "Prosesnya ramah dan tidak memaksa. Saya merasa dibantu dengan baik.",
+          "icon": "quote"
+        },
+        {
+          "title": "Andi Pratama, Depok (contoh)",
+          "text": "Dari booking sampai hari test drive semuanya lancar. Rekomendasi untuk keluarga.",
+          "icon": "quote"
+        }
+      ],
+      "image": "customer-survey",
+      "stories": [
+        "US-07"
+      ]
+    },
+    {
+      "id": "booking",
+      "nav_label": "Booking Test Drive",
+      "title": "Booking Test Drive",
+      "subtitle": "Isi data berikut, kami akan menghubungi Anda untuk konfirmasi jadwal.",
+      "body": "Field: nama lengkap, nomor HP, tanggal test drive, model mobil, dan persetujuan penggunaan data pribadi.",
+      "items": [
+        {
+          "title": "Nama Lengkap",
+          "text": "Wajib diisi.",
+          "icon": "user"
+        },
+        {
+          "title": "Nomor HP",
+          "text": "Format contoh: 08xx-xxxx-xxxx.",
+          "icon": "phone"
+        },
+        {
+          "title": "Tanggal Test Drive",
+          "text": "Pilih tanggal yang Anda inginkan.",
+          "icon": "calendar-check"
+        },
+        {
+          "title": "Model Mobil",
+          "text": "Pilih model yang ingin dicoba.",
+          "icon": "car"
+        }
+      ],
+      "image": "enter-payment-info",
+      "stories": [
+        "US-02",
+        "US-03"
+      ]
+    },
+    {
+      "id": "faq",
+      "nav_label": "FAQ",
+      "title": "",
+      "subtitle": "",
+      "body": "",
+      "items": [],
+      "image": "",
+      "stories": []
+    },
+    {
+      "id": "contact",
+      "nav_label": "Kontak",
+      "title": "",
+      "subtitle": "",
+      "body": "",
+      "items": [],
+      "image": "",
+      "stories": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Apakah test drive dipungut biaya?",
+      "a": "Tidak. Test drive di Auto2000 gratis dengan jadwal yang sudah dikonfirmasi tim kami (contoh)."
+    },
+    {
+      "q": "Berapa lama sebelum saya dihubungi setelah booking?",
+      "a": "Tim kami akan menghubungi Anda pada jam kerja Senin-Sabtu, 08.00-17.00, untuk konfirmasi jadwal."
+    },
+    {
+      "q": "Apakah saya perlu membawa dokumen?",
+      "a": "Bawa KTP dan SIM yang masih berlaku agar proses test drive lebih cepat."
+    },
+    {
+      "q": "Bisakah bertanya dulu lewat WhatsApp?",
+      "a": "Tentu. Gunakan tombol WhatsApp di halaman ini untuk bertanya sebelum mengisi form."
+    }
+  ],
+  "cta": "Booking Test Drive Sekarang",
+  "contact": {
+    "phone": "0800-000-0000 (fiktif)",
+    "email": "info@auto2000-contoh.id (fiktif)",
+    "address": "Jl. Contoh No. 1, Jakarta (fiktif)",
+    "hours": "Senin-Sabtu 08.00-17.00 (fiktif)"
+  }
+}

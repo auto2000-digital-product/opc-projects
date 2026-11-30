@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto2000 | Booking Test Drive</title>
+<meta name="description" content="Dealer Auto2000 Jakarta. Booking test drive mudah lewat form atau WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0B2545;--secondary:#13315C;--accent:#1F6FEB;--dark:#0A1A2F;--light:#F5F7FA;--line:#D9E1EC;--muted:#4A5A70;--err:#B42318;--ok:#067647;--wa:#128C4A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--dark);background:#fff;line-height:1.6;font-size:16px;overflow-x:hidden}
+h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;color:var(--primary);line-height:1.25}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 32px}
+.sec-head h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.sec-head p{color:var(--muted)}
+.eyebrow{font:600 13px Inter;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.prototype{position:fixed;top:8px;right:8px;z-index:99;background:var(--dark);color:#fff;font:700 10px Inter;letter-spacing:.1em;padding:4px 8px;border-radius:4px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;position:relative}
+.logo{font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--primary);text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:22px}
+nav a{color:var(--secondary);text-decoration:none;font-weight:500;font-size:15px}
+.nav-toggle{display:none;min-width:44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:20px;color:var(--primary)}
+@media(max-width:860px){
+  .nav-toggle{display:block}
+  nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:4px 20px 12px}
+  nav a{display:block;padding:12px 0;min-height:44px}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:8px;font:600 15px Inter;text-decoration:none;border:1px solid transparent;cursor:pointer;width:100%;max-width:100%}
+@media(min-width:520px){.btn{width:auto}}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-outline{background:#fff;color:var(--primary);border-color:var(--primary)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-row{display:flex;flex-direction:column;gap:12px}
+@media(min-width:520px){.btn-row{flex-direction:row;flex-wrap:wrap}}
+
+/* Hero */
+.hero{background:var(--light);padding:32px 0 48px}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:8px 0 12px}
+.hero .sub{font-size:18px;color:var(--secondary);font-weight:500}
+.hero .lead{color:var(--muted);margin:12px 0 24px}
+.hero img{border-radius:12px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;width:100%}
+@media(min-width:900px){.hero{padding:64px 0}.hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center}}
+
+/* Cards */
+.grid{display:grid;gap:16px}
+@media(min-width:768px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.icon{width:44px;height:44px;border-radius:10px;background:#E8F0FD;color:var(--accent);display:grid;place-items:center;margin-bottom:14px;font-size:20px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+.card img{border-radius:8px;aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:16px;border:1px solid var(--line)}
+.price{margin-top:12px;font-weight:600;color:var(--primary)}
+.type{display:inline-block;font-size:12px;font-weight:600;color:var(--secondary);background:var(--light);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.about-text{max-width:720px;margin:0 auto 28px;text-align:center;color:var(--muted)}
+.hours{margin-top:12px;font-weight:600;color:var(--primary)}
+.quote p{font-style:italic;color:var(--dark)}
+.quote .who{margin-top:14px;font-weight:600;color:var(--primary);font-size:14px;font-style:normal}
+
+/* Booking & Contact forms */
+.split{display:grid;gap:28px}
+@media(min-width:900px){.split{grid-template-columns:1fr 1.2fr;align-items:start}}
+.split>img{border-radius:12px;border:1px solid var(--line);width:100%;aspect-ratio:4/3;object-fit:cover}
+form.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:16px}
+label{display:block;font-weight:600;color:var(--primary);font-size:14px;margin-bottom:6px}
+.req{color:var(--err)}
+input,select,textarea{width:100%;font:400 16px Inter;padding:12px 14px;min-height:48px;border:1px solid #B8C4D4;border-radius:8px;background:#fff;color:var(--dark)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9CC3FF;outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+.err{color:var(--err);font-size:13px;margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);font-weight:400}
+.check input{width:20px;min-height:20px;margin-top:3px;flex:0 0 20px}
+.form-success{background:#ECFDF3;color:var(--ok);border:1px solid #ABEFC6;border-radius:8px;padding:12px 14px;font-weight:600}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:10px}
+.faq-question{width:100%;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:none;border:0;cursor:pointer;text-align:left;font:600 16px "Plus Jakarta Sans",sans-serif;color:var(--primary)}
+.faq-question::after{content:"+";font-size:22px;color:var(--accent)}
+.faq-question[aria-expanded="true"]::after{content:"-"}
+.faq-answer{padding:0 18px 16px;color:var(--muted)}
+
+/* Contact */
+.contact-list{list-style:none;display:grid;gap:14px;margin:18px 0 22px}
+.contact-list li{display:flex;gap:12px;align-items:flex-start}
+.contact-list i{color:var(--accent);font-size:20px;width:24px;text-align:center}
+.contact-list a{color:var(--primary);font-weight:600}
+.map{height:200px;border-radius:12px;border:1px dashed #8DA2BF;background:#E8EEF7;display:grid;place-items:center;color:var(--secondary);font-weight:600;text-align:center;padding:12px}
+
+/* Footer */
+.site-footer{background:var(--dark);color:#C9D4E5;padding:32px 0;font-size:14px}
+.site-footer .wrap{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.site-footer strong{color:#fff;font-family:"Plus Jakarta Sans",sans-serif}
+.site-footer a{color:#fff}
+</style>
+</head>
+<body>
+<span class="prototype">PROTOTYPE</span>
+
+<header class="site-header" data-testid="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#hero">Auto<span>2000</span></a>
+    <button class="nav-toggle" data-testid="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu"><svg class="icon" data-icon="menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/></svg></button>
+    <nav id="main-nav" data-testid="main-nav" aria-label="Navigasi utama">
+      <ul>
+        <li><a href="#hero">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#mobil">Mobil</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#booking">Booking</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="hero" class="hero" data-testid="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Dealer Auto2000 · Jakarta</p>
+      <h1>Temukan Mobil Impian Anda, Coba Langsung Hari Ini</h1>
+      <p class="sub">Dealer Auto2000 melayani test drive tanpa ribet untuk Anda yang ingin membeli atau sekadar mencoba mobil.</p>
+      <p class="lead">Pilih jadwal, isi data singkat, dan tim kami akan menghubungi Anda untuk konfirmasi. Atau langsung chat via WhatsApp.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-testid="hero-cta" href="#contact"><svg class="icon" data-icon="calendar-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-calendar-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/> <path d="m9 15 2 2 4-4"/></svg> Booking Test Drive Sekarang</a>
+        <a class="btn btn-wa" href="https://wa.me/62800000000" target="_blank" rel="noopener"><svg class="icon" data-icon="message-circle" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Chat WhatsApp</a>
+      </div>
+    </div>
+    <img src="https://cdn.undraw.co/illustrations/order-a-car_x5mq.svg" alt="Ilustrasi pelanggan memesan mobil di showroom Auto2000 (placeholder)" width="800" height="600">
+  </div>
+</section>
+
+<section id="tentang" data-testid="section-tentang">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tentang Auto2000</h2>
+      <p>Dealer mobil yang mengutamakan kejujuran, kenyamanan, dan layanan purna jual.</p>
+    </div>
+    <p class="about-text">Auto2000 hadir di Jakarta untuk membantu calon pembeli memilih mobil yang sesuai kebutuhan. Setiap kunjungan didampingi tim yang siap menjelaskan kendaraan secara terbuka.</p>
+    <div class="grid three">
+      <article class="card" data-testid="feature-item">
+        <div class="icon"><svg class="icon" data-icon="car" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-car" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/> <circle cx="7" cy="17" r="2"/> <path d="M9 17h6"/> <circle cx="17" cy="17" r="2"/></svg></div>
+        <h3>Test Drive Mudah</h3>
+        <p>Booking online atau via WhatsApp, tanpa antre panjang.</p>
+      </article>
+      <article class="card" data-testid="feature-item">
+        <div class="icon"><svg class="icon" data-icon="users" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <path d="M16 3.128a4 4 0 0 1 0 7.744"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <circle cx="9" cy="7" r="4"/></svg></div>
+        <h3>Tim Berpengalaman</h3>
+        <p>Konsultan siap menjelaskan spesifikasi dan kebutuhan Anda.</p>
+      </article>
+      <article class="card" data-testid="feature-item">
+        <div class="icon"><svg class="icon" data-icon="shield-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Layanan Terpercaya</h3>
+        <p>Pendampingan setelah pembelian dan informasi servis yang jelas.</p>
+      </article>
+    </div>
+    <p class="hours">Jam layanan: Senin-Sabtu, 08.00-17.00 (fiktif)</p>
+  </div>
+</section>
+
+<section id="mobil" data-testid="section-mobil" style="background:var(--light)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pilihan Mobil Kami</h2>
+      <p>Model dan harga di bawah hanya contoh (fiktif) dan dapat berubah. Pilih model yang ingin Anda coba, lalu ajukan booking.</p>
+    </div>
+    <div class="grid three">
+      <article class="card" data-testid="feature-item">
+        <img src="https://cdn.undraw.co/illustrations/for-sale_7qjb.svg" alt="Ilustrasi Sedan Keluarga Contoh (placeholder)" loading="lazy" width="480" height="300">
+        <span class="type">Sedan</span>
+        <h3>Sedan Keluarga Contoh</h3>
+        <p class="price">Mulai dari Rp 250 juta (contoh)</p>
+      </article>
+      <article class="card" data-testid="feature-item">
+        <img src="https://cdn.undraw.co/illustrations/for-sale_7qjb.svg" alt="Ilustrasi SUV Kota Contoh (placeholder)" loading="lazy" width="480" height="300">
+        <span class="type">SUV</span>
+        <h3>SUV Kota Contoh</h3>
+        <p class="price">Mulai dari Rp 320 juta (contoh)</p>
+      </article>
+      <article class="card" data-testid="feature-item">
+        <img src="https://cdn.undraw.co/illustrations/for-sale_7qjb.svg" alt="Ilustrasi MPV Keluarga Contoh (placeholder)" loading="lazy" width="480" height="300">
+        <span class="type">MPV</span>
+        <h3>MPV Keluarga Contoh</h3>
+        <p class="price">Mulai dari Rp 350 juta (contoh)</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="testimoni" data-testid="section-testimoni">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Kata Pelanggan Kami</h2>
+      <p>Testimoni contoh (fiktif) sebagai ilustrasi.</p>
+    </div>
+    <div class="grid three">
+      <article class="card quote" data-testid="feature-item">
+        <div class="icon"><svg class="icon" data-icon="quote" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></div>
+        <p>"Test drive-nya cepat dijadwalkan dan tim menjelaskan semuanya dengan jelas."</p>
+        <p class="who">Budi Santoso, Bekasi (contoh)</p>
+      </article>
+      <article class="card quote" data-testid="feature-item">
+        <div class="icon"><svg class="icon" data-icon="quote" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></div>
+        <p>"Prosesnya ramah dan tidak memaksa. Saya merasa dibantu dengan baik."</p>
+        <p class="who">Siti Rahayu, Tangerang (contoh)</p>
+      </article>
+      <article class="card quote" data-testid="feature-item">
+        <div class="icon"><svg class="icon" data-icon="quote" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-quote" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></div>
+        <p>"Dari booking sampai hari test drive semuanya lancar. Rekomendasi untuk keluarga."</p>
+        <p class="who">Andi Pratama, Depok (contoh)</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="booking" data-testid="section-booking" style="background:var(--light)">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Langkah Mudah</p>
+      <h2 style="font-size:clamp(24px,4vw,32px);margin:6px 0 10px">Booking Test Drive</h2>
+      <p style="color:var(--muted);margin-bottom:20px">Isi data berikut, kami akan menghubungi Anda untuk konfirmasi jadwal.</p>
+      <img src="https://cdn.undraw.co/illustration/enter-payment-info_k1yw.svg" alt="Ilustrasi formulir pemesanan test drive (placeholder)" loading="lazy" width="640" height="480">
+    </div>
+    <form class="panel" data-testid="booking-form" novalidate>
+      <div>
+        <label for="b-name">Nama Lengkap <span class="req">*</span></label>
+        <input id="b-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="b-phone">Nomor HP <span class="req">*</span></label>
+        <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx-xxxx-xxxx" required>
+        <p class="hint">Format contoh: 08xx-xxxx-xxxx</p>
+      </div>
+      <div>
+        <label for="b-date">Tanggal Test Drive <span class="req">*</span></label>
+        <input id="b-date" name="date" type="date" required>
+      </div>
+      <div>
+        <label for="b-model">Model Mobil <span class="req">*</span></label>
+        <select id="b-model" name="model" required>
+          <option value="">Pilih model</option>
+          <option>Sedan Keluarga Contoh</option>
+          <option>SUV Kota Contoh</option>
+          <option>MPV Keluarga Contoh</option>
+        </select>
+      </div>
+      <label class="check" for="b-consent">
+        <input id="b-consent" name="consent" type="checkbox" required>
+        <span>Saya menyetujui penggunaan data pribadi saya untuk keperluan konfirmasi test drive sesuai UU Perlindungan Data Pribadi.</span>
+      </label>
+      <button class="btn btn-primary" type="submit"><svg class="icon" data-icon="send" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/> <path d="m21.854 2.147-10.94 10.939"/></svg> Kirim Booking</button>
+      <div class="form-success" role="status" hidden>Terima kasih, booking Anda sudah kami terima.</div>
+    </form>
+  </div>
+</section>
+
+<section id="faq" data-testid="section-faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pertanyaan Umum</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" data-testid="faq-item">
+        <button class="faq-question" data-testid="faq-question" aria-expanded="false">Apakah test drive dipungut biaya?</button>
+        <div class="faq-answer" data-testid="faq-answer" hidden>Tidak. Test drive di Auto2000 gratis dengan jadwal yang sudah dikonfirmasi tim kami (contoh).</div>
+      </div>
+      <div class="faq-item" data-testid="faq-item">
+        <button class="faq-question" data-testid="faq-question" aria-expanded="false">Berapa lama sebelum saya dihubungi setelah booking?</button>
+        <div class="faq-answer" data-testid="faq-answer" hidden>Tim kami akan menghubungi Anda pada jam kerja Senin-Sabtu, 08.00-17.00, untuk konfirmasi jadwal.</div>
+      </div>
+      <div class="faq-item" data-testid="faq-item">
+        <button class="faq-question" data-testid="faq-question" aria-expanded="false">Apakah saya perlu membawa dokumen?</button>
+        <div class="faq-answer" data-testid="faq-answer" hidden>Bawa KTP dan SIM yang masih berlaku agar proses test drive lebih cepat.</div>
+      </div>
+      <div class="faq-item" data-testid="faq-item">
+        <button class="faq-question" data-testid="faq-question" aria-expanded="false">Bisakah bertanya dulu lewat WhatsApp?</button>
+        <div class="faq-answer" data-testid="faq-answer" hidden>Tentu. Gunakan tombol WhatsApp di halaman ini untuk bertanya sebelum mengisi form.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" data-testid="section-contact" style="background:var(--light)">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Kontak</p>
+      <h2 style="font-size:clamp(24px,4vw,32px);margin:6px 0 4px">Hubungi Kami</h2>
+      <ul class="contact-list">
+        <li><svg class="icon" data-icon="map-pin" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/> <circle cx="12" cy="10" r="3"/></svg><span>Jl. Contoh No. 1, Jakarta (fiktif)</span></li>
+        <li><svg class="icon" data-icon="phone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><a href="tel:08000000000">0800-000-0000 (fiktif)</a></li>
+        <li><svg class="icon" data-icon="mail" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/> <rect x="2" y="4" width="20" height="16" rx="2"/></svg><a href="mailto:info@auto2000-contoh.id">info@auto2000-contoh.id (fiktif)</a></li>
+        <li><svg class="icon" data-icon="clock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10"/> <path d="M12 6v6l4 2"/></svg><span>Senin-Sabtu 08.00-17.00 (fiktif)</span></li>
+      </ul>
+      <div class="btn-row" style="margin-bottom:20px">
+        <a class="btn btn-wa" href="https://wa.me/62800000000" target="_blank" rel="noopener"><svg class="icon" data-icon="message-circle" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> WhatsApp</a>
+        <a class="btn btn-outline" href="tel:08000000000"><svg class="icon" data-icon="phone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg> Telepon</a>
+      </div>
+      <div class="map" role="img" aria-label="Placeholder peta lokasi Auto2000 di Jl. Contoh No. 1, Jakarta">Placeholder peta lokasi dealer</div>
+    </div>
+    <form class="panel" data-testid="contact-form" novalidate>
+      <div>
+        <label for="c-name">Nama <span class="req">*</span></label>
+        <input id="c-name" name="name" type="text" data-testid="input-name" required>
+        <p class="err" data-testid="error-name" hidden>Nama wajib diisi.</p>
+      </div>
+      <div>
+        <label for="c-email">Email <span class="req">*</span></label>
+        <input id="c-email" name="email" type="email" data-testid="input-email" required>
+        <p class="err" data-testid="error-email" hidden>Format email belum benar.</p>
+      </div>
+      <div>
+        <label for="c-phone">Nomor HP (opsional)</label>
+        <input id="c-phone" name="phone" type="tel" data-testid="input-phone">
+      </div>
+      <div>
+        <label for="c-message">Pesan <span class="req">*</span></label>
+        <textarea id="c-message" name="message" data-testid="input-message" required></textarea>
+        <p class="err" data-testid="error-message" hidden>Pesan wajib diisi.</p>
+      </div>
+      <button class="btn btn-primary" type="submit" data-testid="submit-contact">Kirim Pesan</button>
+      <div class="form-success" data-testid="form-success" role="status" hidden>Pesan Anda sudah kami terima.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" data-testid="site-footer">
+  <div class="wrap">
+    <strong>Auto2000 · Dealer Jakarta (fiktif)</strong>
+    <span>Jl. Contoh No. 1, Jakarta (fiktif) · Senin-Sabtu 08.00-17.00</span>
+    <a href="#hero">Kembali ke atas</a>
+    <span>© 2025 Auto2000. Prototype UAD oleh Digital Product Solution.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle=document.querySelector('[data-testid="nav-toggle"]');
+  var nav=document.querySelector('[data-testid="main-nav"]');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+  document.querySelectorAll('[data-testid="faq-question"]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var expanded=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',expanded?'false':'true');
+      btn.nextElementSibling.hidden=expanded;
+    });
+  });
+})();
+</script>
+</body>
+</html>
