@@ -2,7 +2,7 @@
 
 Landing page satu halaman untuk Leonard Coffee Shop di Jakarta Utara, ditujukan untuk mahasiswa dan pegawai muda. Halaman menampilkan hero, menu kopi (espresso, latte, americano, aren latte) dengan harga dan deskripsi singkat, serta lokasi dan kontak. Gaya visual memakai warna hitam, hijau army, dan putih.
 
-Status: **Build**
+Status: **Pengujian QA**
 
 Repo ini ditulis langsung oleh tim di artifact OPC. Setiap role melakukan commit sendiri:
 
