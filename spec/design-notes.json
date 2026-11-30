@@ -1,0 +1,161 @@
+{
+  "palette": {
+    "primary": "#4B5320",
+    "secondary": "#0B0B0B",
+    "accent": "#6B7A3A",
+    "dark": "#0B0B0B",
+    "light": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": "Poppins",
+    "body": "Inter"
+  },
+  "style": "Modern, hangat, dan kasual dengan latar hitam dan putih yang tegas, diberi aksen hijau army untuk tombol, ikon, dan judul section. Gunakan sudut membulat, ruang kosong yang lapang, dan ilustrasi garis sederhana agar terasa seperti kafe lokal yang ramah.",
+  "sections": [
+    {
+      "id": "hero",
+      "nav_label": "Beranda",
+      "title": "Leonard Coffee Shop",
+      "subtitle": "Kopi enak untuk temani kuliah dan kerja.",
+      "body": "Tempat ngopi santai di Jakarta Utara untuk mahasiswa dan pegawai muda. Mampir sebentar atau duduk lama, kopi kami selalu siap.",
+      "items": [],
+      "image": "drink-coffee",
+      "stories": [
+        "US-01",
+        "US-06",
+        "US-08"
+      ]
+    },
+    {
+      "id": "menu",
+      "nav_label": "Menu",
+      "title": "Menu Kopi Kami",
+      "subtitle": "Empat pilihan kopi dengan harga bersahabat.",
+      "body": "Semua kopi dibuat dengan biji pilihan dan takaran yang konsisten.",
+      "items": [
+        {
+          "title": "Espresso",
+          "text": "Shot kopi pekat dengan rasa kuat dan aroma yang tajam. Rp18.000",
+          "icon": "coffee"
+        },
+        {
+          "title": "Americano",
+          "text": "Espresso dengan air panas yang ringan dan segar. Rp20.000",
+          "icon": "cup-soda"
+        },
+        {
+          "title": "Latte",
+          "text": "Espresso berpadu susu lembut dengan rasa yang creamy. Rp25.000",
+          "icon": "sparkles"
+        },
+        {
+          "title": "Aren Latte",
+          "text": "Latte dengan gula aren khas yang manis dan legit. Rp28.000",
+          "icon": "leaf"
+        }
+      ],
+      "image": "getting-coffee",
+      "stories": [
+        "US-02",
+        "US-03"
+      ]
+    },
+    {
+      "id": "lokasi",
+      "nav_label": "Lokasi",
+      "title": "Kunjungi Kami",
+      "subtitle": "Temukan kami di Jakarta Utara.",
+      "body": "Alamat: Jl. Contoh No. 10, Jakarta Utara (dummy). Jam buka: 08.00 - 22.00 setiap hari (dummy). Buka tautan peta untuk mendapatkan arah.",
+      "items": [
+        {
+          "title": "Alamat",
+          "text": "Jl. Contoh No. 10, Jakarta Utara (dummy)",
+          "icon": "map-pin"
+        },
+        {
+          "title": "Jam Buka",
+          "text": "08.00 - 22.00 setiap hari (dummy)",
+          "icon": "clock"
+        }
+      ],
+      "image": "order-coffee",
+      "stories": [
+        "US-04",
+        "US-05"
+      ]
+    },
+    {
+      "id": "kontak",
+      "nav_label": "Kontak",
+      "title": "Hubungi Kami",
+      "subtitle": "Tanya menu, pesan, atau sekadar menyapa.",
+      "body": "Kami siap membalas lewat WhatsApp atau email. Pilih cara yang paling nyaman untukmu.",
+      "items": [
+        {
+          "title": "WhatsApp",
+          "text": "0812-3456-7890 (dummy)",
+          "icon": "message-circle"
+        },
+        {
+          "title": "Email",
+          "text": "hello@leonardcoffee.example (dummy)",
+          "icon": "mail"
+        },
+        {
+          "title": "Alamat",
+          "text": "Jl. Contoh No. 10, Jakarta Utara (dummy)",
+          "icon": "map-pin"
+        }
+      ],
+      "image": "coffee-with-friends",
+      "stories": [
+        "US-07"
+      ]
+    },
+    {
+      "id": "faq",
+      "nav_label": "FAQ",
+      "title": "",
+      "subtitle": "",
+      "body": "",
+      "items": [],
+      "image": "",
+      "stories": []
+    },
+    {
+      "id": "contact",
+      "nav_label": "Kontak",
+      "title": "",
+      "subtitle": "",
+      "body": "",
+      "items": [],
+      "image": "",
+      "stories": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Apakah Leonard Coffee Shop buka setiap hari?",
+      "a": "Ya, kami buka setiap hari pukul 08.00 sampai 22.00 (dummy)."
+    },
+    {
+      "q": "Bagaimana cara menghubungi Leonard Coffee Shop?",
+      "a": "Kamu bisa menekan tombol WhatsApp di halaman ini atau mengirim email ke hello@leonardcoffee.example (dummy)."
+    },
+    {
+      "q": "Berapa harga kopi di Leonard Coffee Shop?",
+      "a": "Espresso Rp18.000, Americano Rp20.000, Latte Rp25.000, dan Aren Latte Rp28.000."
+    },
+    {
+      "q": "Apakah bisa memesan atau reservasi tempat lewat situs ini?",
+      "a": "Saat ini situs hanya menampilkan menu, lokasi, dan kontak. Untuk pemesanan atau tanya tempat, silakan hubungi kami lewat WhatsApp."
+    }
+  ],
+  "cta": "Chat via WhatsApp",
+  "contact": {
+    "phone": "0812-3456-7890 (dummy, WhatsApp)",
+    "email": "hello@leonardcoffee.example (dummy)",
+    "address": "Jl. Contoh No. 10, Jakarta Utara (dummy)",
+    "hours": "08.00 - 22.00 setiap hari (dummy)"
+  }
+}
