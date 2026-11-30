@@ -1,7 +1,7 @@
 <!-- Test-Report v1 · ditulis oleh tim OPC -->
 # Test Report v1
 
-Status: **Draft** · Penulis: Yoga (QA)
+Status: **Approved** · Penulis: Yoga (QA)
 
 ## Laporan uji · putaran 1
 
