@@ -1,6 +1,6 @@
 # Frontend
 
-Website statis (HTML + CSS + JavaScript vanilla), versi 1. Dibuat dari UI prototype yang disetujui klien.
+Website statis (HTML + CSS + JavaScript vanilla), versi 2. Dibuat dari UI prototype yang disetujui klien.
 
 ## Menjalankan
 
